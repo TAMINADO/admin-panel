@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f5bea"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="admin-manifest.json"><link rel="icon" href="admin-icon-192.png"><link rel="apple-touch-icon" href="admin-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admin">
+<title>Admin Panel</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2333;--mute:#6b7488;--line:#e2e6ee;--brand:#2f5bea;--brand2:#1e43c0;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--brand);color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:600}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:#f0f2f7}
+.btn.danger{background:var(--bad)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:4px 10px;font-size:13px;border-radius:6px}
+input,select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto;transform:scale(1.2)}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:420px;box-shadow:0 8px 30px rgba(20,30,60,.08)}
+.box h2{margin:0 0 4px}
+.muted{color:var(--mute);font-size:14px}
+.err{background:#fef2f2;color:var(--bad);border:1px solid #fecaca;padding:9px 12px;border-radius:8px;margin:12px 0;font-size:14px}
+.layout{display:flex;min-height:100vh}
+aside{width:230px;background:#111827;color:#cbd5e1;padding:18px 12px;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+aside h1{font-size:18px;color:#fff;margin:0 8px 14px}
+aside a{display:block;padding:10px 12px;border-radius:8px;color:#cbd5e1;text-decoration:none;cursor:pointer;font-size:15px}
+aside a:hover{background:#1f2937}
+aside a.on{background:var(--brand);color:#fff}
+aside .who{margin-top:auto;font-size:12px;padding:10px 8px;border-top:1px solid #1f2937}
+main{flex:1;padding:24px;min-width:0}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.top h2{margin:0;flex:1;min-width:160px}
+.top input{max-width:240px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
+.stat:hover{border-color:var(--brand)}
+.stat b{font-size:28px;display:block}
+.stat span{color:var(--mute);font-size:14px}
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8f9fc;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.act{white-space:nowrap;display:flex;gap:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#e8ecf5;color:#3b4560}
+.pill.green{background:#dcfce7;color:#15803d}
+.pill.red{background:#fee2e2;color:#b91c1c}
+.pill.amber{background:#fef3c7;color:#b45309}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .sheet{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1}
+@media(max-width:760px){
+ .layout{flex-direction:column}
+ aside{width:100%;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+ aside h1{display:none}
+ aside a{white-space:nowrap}
+ aside .who{display:none}
+ main{padding:14px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script>
+/* ---------- CONFIG ----------
+   Option A: paste your values here.
+   Option B: leave empty and enter them on the first-run screen (saved in this browser only).
+   Use the "anon public" key. NEVER put the service_role key in this file. */
+const SUPABASE_URL = 'https://hgjhoztrtvauphrjcage.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_2xMVIAWxQool_oWk06CaRw_2fe1gkkj';
+
+/* ---------- TABLE DEFINITIONS ---------- */
+const STATUS = ['pending','approved','rejected'];
+const TABLES = {
+  courses:{label:'Courses',cols:['title','price','published','created_at'],fields:[
+    {k:'title',l:'Title'},{k:'description',l:'Description',t:'textarea'},{k:'thumbnail_url',l:'Thumbnail URL'},
+    {k:'price',l:'Price',t:'number'},{k:'published',l:'Published',t:'checkbox',def:true}]},
+  lessons:{label:'Lessons',cols:['title','course_id','position','is_free','published'],fields:[
+    {k:'title',l:'Title'},{k:'description',l:'Short description',t:'textarea'},{k:'content',l:'Lesson content / notes',t:'textarea'},
+    {k:'video_url',l:'Video URL'},{k:'course_id',l:'Course',t:'select',opts:'courses'},
+    {k:'position',l:'Order (position)',t:'number'},{k:'is_free',l:'Free preview',t:'checkbox'},
+    {k:'published',l:'Published',t:'checkbox',def:true}]},
+  books:{label:'Books',cols:['title','author','price','published'],fields:[
+    {k:'title',l:'Title'},{k:'author',l:'Author'},{k:'description',l:'Description',t:'textarea'},
+    {k:'cover_url',l:'Cover image URL'},{k:'file_url',l:'File / download URL'},{k:'price',l:'Price',t:'number'},
+    {k:'published',l:'Published',t:'checkbox',def:true}]},
+  testimonials:{label:'Testimonials',cols:['name','message','rating','published'],fields:[
+    {k:'name',l:'Name'},{k:'title',l:'Role / title'},{k:'message',l:'Message',t:'textarea'},
+    {k:'rating',l:'Rating (1-5)',t:'number'},{k:'avatar_url',l:'Avatar URL'},
+    {k:'published',l:'Published',t:'checkbox',def:true}]},
+  payments:{label:'Payments',cols:['created_at','user_id','amount','currency','method','reference','plan','status'],approve:true,fields:[
+    {k:'user_id',l:'User ID'},{k:'amount',l:'Amount',t:'number'},{k:'currency',l:'Currency'},{k:'method',l:'Method'},
+    {k:'reference',l:'Reference'},{k:'plan',l:'Plan'},{k:'status',l:'Status',t:'select',opts:STATUS}]},
+  contact_messages:{label:'Messages',cols:['created_at','name','email','message'],readonly:true,fields:[
+    {k:'name',l:'Name'},{k:'email',l:'Email'},{k:'message',l:'Message',t:'textarea'},{k:'created_at',l:'Received'}]},
+  waitlist:{label:'Waitlist',cols:['created_at','name','email'],readonly:true,fields:[
+    {k:'name',l:'Name'},{k:'email',l:'Email'},{k:'created_at',l:'Joined'}]},
+  profiles:{label:'Users',cols:['full_name','id','plan','role','created_at'],noAdd:true,noDelete:true,fields:[
+    {k:'full_name',l:'Full name'},{k:'plan',l:'Plan',t:'select',opts:['free','premium','pro','vip']},
+    {k:'role',l:'Role',t:'select',opts:['user','admin']},{k:'id',l:'User ID',ro:true}]}
+};
+
+/* ---------- HELPERS ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb = null, me = null, current = 'dashboard', rows = [], courseNames = {};
+const cfg = {
+  url: SUPABASE_URL || localStorage.getItem('sb_url') || '',
+  key: SUPABASE_ANON_KEY || localStorage.getItem('sb_key') || ''
+};
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.className='show'; setTimeout(()=>t.className='',2600); }
+function fmt(k,v){
+  if(v===null||v===undefined||v==='') return '<span class="muted">—</span>';
+  if(typeof v==='boolean') return `<span class="pill ${v?'green':''}">${v?'Yes':'No'}</span>`;
+  if(k==='status') return `<span class="pill ${v==='approved'?'green':v==='rejected'?'red':'amber'}">${esc(v)}</span>`;
+  if(k==='created_at'||k==='updated_at') return esc(new Date(v).toLocaleString());
+  if(k==='course_id') return esc(courseNames[v]||v);
+  if(k==='role') return `<span class="pill ${v==='admin'?'green':''}">${esc(v)}</span>`;
+  let s=String(v); if(s.length>70) s=s.slice(0,70)+'…';
+  return esc(s);
+}
+
+/* ---------- SCREENS ---------- */
+function renderSetup(){
+  $('#app').innerHTML=`<div class="center"><form class="box" id="f">
+    <h2>Connect to Supabase</h2><p class="muted">Find these in Supabase: Project Settings &gt; API. Use the <b>anon public</b> key, never the service_role key.</p>
+    <label>Project URL</label><input name="url" placeholder="https://xxxx.supabase.co" required value="${esc(cfg.url)}">
+    <label>Anon public key</label><input name="key" placeholder="eyJ..." required value="${esc(cfg.key)}">
+    <div style="margin-top:18px"><button class="btn" style="width:100%">Save &amp; continue</button></div></form></div>`;
+  $('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
+    cfg.url=d.get('url').trim();cfg.key=d.get('key').trim();
+    localStorage.setItem('sb_url',cfg.url);localStorage.setItem('sb_key',cfg.key);boot();};
+}
+function renderLogin(msg){
+  $('#app').innerHTML=`<div class="center"><form class="box" id="f">
+    <h2>Admin sign in</h2><p class="muted">Only accounts with the admin role can enter.</p>
+    ${msg?`<div class="err">${esc(msg)}</div>`:''}
+    <label>Email</label><input type="email" name="email" required autocomplete="username">
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+    <div style="margin-top:18px"><button class="btn" style="width:100%">Sign in</button></div>
+    <p class="muted" style="margin-top:14px"><a href="#" id="reset">Change Supabase connection</a></p></form></div>`;
+  $('#reset').onclick=e=>{e.preventDefault();renderSetup();};
+  $('#f').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target);
+    const {data,error}=await sb.auth.signInWithPassword({email:d.get('email').trim(),password:d.get('password')});
+    if(error) return renderLogin(error.message);
+    checkAdmin(data.user);};
+}
+function renderApp(){
+  const nav=[['dashboard','Dashboard'],...Object.entries(TABLES).map(([k,v])=>[k,v.label])];
+  $('#app').innerHTML=`<div class="layout"><aside><h1>Admin Panel</h1>
+    ${nav.map(([k,l])=>`<a data-t="${k}" class="${k===current?'on':''}">${l}</a>`).join('')}
+    <div class="who">${esc(me.full_name||me.email||'Admin')}<br><a id="out" style="padding:6px 0;color:#93c5fd">Sign out</a></div></aside>
+    <main id="main"></main></div>`;
+  document.querySelectorAll('aside a[data-t]').forEach(a=>a.onclick=()=>go(a.dataset.t));
+  $('#out').onclick=async()=>{await sb.auth.signOut();renderLogin();};
+  go(current);
+}
+async function go(t){
+  current=t;
+  document.querySelectorAll('aside a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  if(t==='dashboard') return dashboard();
+  return listView(t);
+}
+
+/* ---------- DASHBOARD ---------- */
+async function dashboard(){
+  $('#main').innerHTML=`<div class="top"><h2>Dashboard</h2></div><div class="cards" id="cards"><div class="muted">Loading…</div></div>`;
+  const out=[];
+  for(const [k,v] of Object.entries(TABLES)){
+    const {count,error}=await sb.from(k).select('*',{count:'exact',head:true});
+    out.push(`<div class="stat" data-t="${k}"><b>${error?'!':count??0}</b><span>${v.label}${error?' (error)':''}</span></div>`);
+  }
+  const {count:pend}=await sb.from('payments').select('*',{count:'exact',head:true}).eq('status','pending');
+  out.unshift(`<div class="stat" data-t="payments"><b>${pend??0}</b><span>Pending payments</span></div>`);
+  $('#cards').innerHTML=out.join('');
+  document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>go(s.dataset.t));
+}
+
+/* ---------- LIST VIEW ---------- */
+async function listView(t){
+  const T=TABLES[t];
+  $('#main').innerHTML=`<div class="top"><h2>${T.label}</h2><input id="q" placeholder="Search…">
+    <button class="btn ghost" id="csv">Export CSV</button>
+    ${(T.readonly||T.noAdd)?'':'<button class="btn" id="add">+ Add new</button>'}</div>
+    <div class="tablewrap" id="tw"><div class="empty">Loading…</div></div>`;
+  if(t==='lessons'){const {data}=await sb.from('courses').select('id,title');courseNames={};(data||[]).forEach(c=>courseNames[c.id]=c.title);}
+  let res=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(1000);
+  if(res.error) res=await sb.from(t).select('*').limit(1000);
+  if(res.error){ $('#tw').innerHTML=`<div class="empty" style="color:#b91c1c">Could not load: ${esc(res.error.message)}</div>`; return; }
+  rows=res.data||[];
+  draw(t,'');
+  $('#q').oninput=e=>draw(t,e.target.value);
+  $('#csv').onclick=()=>exportCsv(t);
+  if($('#add')) $('#add').onclick=()=>openForm(t,null);
+}
+function draw(t,q){
+  const T=TABLES[t]; q=q.toLowerCase();
+  const list=rows.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+  if(!list.length){ $('#tw').innerHTML='<div class="empty">Nothing here yet.</div>'; return; }
+  $('#tw').innerHTML=`<table><thead><tr>${T.cols.map(c=>`<th>${esc(c.replace(/_/g,' '))}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${list.map(r=>`<tr>${T.cols.map(c=>`<td>${fmt(c,r[c])}</td>`).join('')}<td class="act">
+      ${T.approve&&r.status!=='approved'?`<button class="btn sm ok" data-a="approve" data-id="${esc(r.id)}">Approve</button>`:''}
+      <button class="btn sm ghost" data-a="open" data-id="${esc(r.id)}">${T.readonly?'View':'Edit'}</button>
+      ${T.noDelete?'':`<button class="btn sm danger" data-a="del" data-id="${esc(r.id)}">Delete</button>`}</td></tr>`).join('')}
+    </tbody></table>`;
+  document.querySelectorAll('#tw button').forEach(b=>b.onclick=()=>{
+    const r=rows.find(x=>String(x.id)===b.dataset.id);
+    if(b.dataset.a==='open') openForm(t,r);
+    if(b.dataset.a==='del') del(t,r);
+    if(b.dataset.a==='approve') approve(r);
+  });
+}
+
+/* ---------- ACTIONS ---------- */
+async function del(t,r){
+  if(!confirm('Delete this item permanently?')) return;
+  const {error}=await sb.from(t).delete().eq('id',r.id);
+  if(error) return toast('Error: '+error.message);
+  toast('Deleted'); listView(t);
+}
+async function approve(p){
+  const {error}=await sb.from('payments').update({status:'approved'}).eq('id',p.id);
+  if(error) return toast('Error: '+error.message);
+  let note='Payment approved';
+  if(p.user_id&&p.plan){
+    const r=await sb.from('profiles').update({plan:p.plan}).eq('id',p.user_id);
+    note+=r.error?' (could not update user plan: '+r.error.message+')':' and user plan set to '+p.plan;
+  }
+  toast(note); listView('payments');
+}
+async function openForm(t,row){
+  const T=TABLES[t], isNew=!row; row=row||{};
+  let html='';
+  for(const f of T.fields){
+    const v=row[f.k], ro=(f.ro||T.readonly)?'disabled':'';
+    let inp='';
+    if(f.t==='textarea') inp=`<textarea name="${f.k}" rows="5" ${ro}>${esc(v)}</textarea>`;
+    else if(f.t==='checkbox') inp=`<input type="checkbox" name="${f.k}" ${(isNew?f.def:v)?'checked':''} ${ro}>`;
+    else if(f.t==='select'){
+      let opts=f.opts;
+      if(opts==='courses'){const {data}=await sb.from('courses').select('id,title');opts=[['','— none —'],...(data||[]).map(c=>[c.id,c.title||c.id])];}
+      else opts=opts.map(o=>[o,o]);
+      inp=`<select name="${f.k}" ${ro}>${opts.map(([val,lab])=>`<option value="${esc(val)}" ${String(v??'')===String(val)?'selected':''}>${esc(lab)}</option>`).join('')}</select>`;
+    }
+    else if(f.k==='created_at') inp=`<input value="${v?esc(new Date(v).toLocaleString()):''}" disabled>`;
+    else inp=`<input type="${f.t==='number'?'number':'text'}" step="any" name="${f.k}" value="${esc(v)}" ${ro}>`;
+    html+=`<label>${esc(f.l)}</label>${inp}`;
+  }
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<form class="sheet"><h2 style="margin:0">${isNew?'Add':T.readonly?'View':'Edit'} ${esc(T.label)}</h2>${html}
+    <div class="row"><button type="button" class="btn ghost" id="cancel">${T.readonly?'Close':'Cancel'}</button>${T.readonly?'':'<button class="btn">Save</button>'}</div></form>`;
+  document.body.appendChild(m);
+  m.querySelector('#cancel').onclick=()=>m.remove();
+  m.onclick=e=>{if(e.target===m)m.remove();};
+  m.querySelector('form').onsubmit=async e=>{
+    e.preventDefault(); if(T.readonly) return;
+    const el=e.target.elements, payload={};
+    for(const f of T.fields){
+      if(f.ro||f.k==='created_at') continue;
+      const x=el[f.k]; if(!x) continue;
+      if(f.t==='checkbox') payload[f.k]=x.checked;
+      else if(f.t==='number') payload[f.k]=x.value===''?null:Number(x.value);
+      else payload[f.k]=x.value===''?null:x.value;
+    }
+    const {error}=isNew?await sb.from(t).insert(payload):await sb.from(t).update(payload).eq('id',row.id);
+    if(error) return toast('Error: '+error.message);
+    m.remove(); toast('Saved'); listView(t);
+  };
+}
+function exportCsv(t){
+  if(!rows.length) return toast('Nothing to export');
+  const keys=Object.keys(rows[0]);
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[keys.join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=t+'.csv'; a.click();
+}
+
+/* ---------- BOOT ---------- */
+async function checkAdmin(user){
+  const {data,error}=await sb.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
+  if(error||!data||data.role!=='admin'){
+    await sb.auth.signOut();
+    return renderLogin(error?('Could not verify admin role: '+error.message):'This account is not an admin. Set role = \'admin\' in the profiles table first.');
+  }
+  me={email:user.email,full_name:data.full_name};
+  renderApp();
+}
+async function boot(){
+  if(!cfg.url||!cfg.key) return renderSetup();
+  try{ sb=supabase.createClient(cfg.url,cfg.key); }catch(e){ return renderSetup(); }
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return renderLogin();
+  checkAdmin(session.user);
+}
+boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('admin-sw.js').catch(function(){});
+</script>
+</body>
+</html>
