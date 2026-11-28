@@ -2,70 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2f5bea"><meta name="robots" content="noindex,nofollow">
-<link rel="manifest" href="admin-manifest.json"><link rel="icon" href="admin-icon-192.png"><link rel="apple-touch-icon" href="admin-icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admin">
-<title>Admin Panel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TAMINADO FX · Admin Panel</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2333;--mute:#6b7488;--line:#e2e6ee;--brand:#2f5bea;--brand2:#1e43c0;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2333;--mute:#6b7488;--line:#e2e6ee;--brand:#2f5bea;--brand2:#1e43c0;--gold:#b8902a;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 button{font:inherit;cursor:pointer}
+a{color:var(--brand)}
 .btn{background:var(--brand);color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:600}
 .btn:hover{background:var(--brand2)}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{background:#f0f2f7}
 .btn.danger{background:var(--bad)}
 .btn.ok{background:var(--ok)}
+.btn.warn{background:var(--warn)}
 .btn.sm{padding:4px 10px;font-size:13px;border-radius:6px}
+.btn:disabled{opacity:.55;cursor:wait}
 input,select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:disabled,select:disabled,textarea:disabled{background:#f3f4f8;color:#6b7488}
 input[type=checkbox]{width:auto;transform:scale(1.2)}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.hint{font-size:12px;color:var(--mute);margin-top:3px}
 .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:420px;box-shadow:0 8px 30px rgba(20,30,60,.08)}
 .box h2{margin:0 0 4px}
 .muted{color:var(--mute);font-size:14px}
 .err{background:#fef2f2;color:var(--bad);border:1px solid #fecaca;padding:9px 12px;border-radius:8px;margin:12px 0;font-size:14px}
 .layout{display:flex;min-height:100vh}
-aside{width:230px;background:#111827;color:#cbd5e1;padding:18px 12px;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
-aside h1{font-size:18px;color:#fff;margin:0 8px 14px}
-aside a{display:block;padding:10px 12px;border-radius:8px;color:#cbd5e1;text-decoration:none;cursor:pointer;font-size:15px}
+aside{width:236px;background:#111827;color:#cbd5e1;padding:18px 12px;flex-shrink:0;display:flex;flex-direction:column;gap:3px;overflow-y:auto;max-height:100vh;position:sticky;top:0}
+aside h1{font-size:17px;color:#fff;margin:0 8px 4px}
+aside h1 span{color:#e4c66b}
+aside .grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b7a93;margin:14px 10px 4px}
+aside a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:8px;color:#cbd5e1;text-decoration:none;cursor:pointer;font-size:14.5px}
 aside a:hover{background:#1f2937}
 aside a.on{background:var(--brand);color:#fff}
+aside a .n{background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
 aside .who{margin-top:auto;font-size:12px;padding:10px 8px;border-top:1px solid #1f2937}
 main{flex:1;padding:24px;min-width:0}
 .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .top h2{margin:0;flex:1;min-width:160px}
-.top input{max-width:240px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.top input,.top select{max-width:220px}
+.intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:-4px 0 16px;font-size:13.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:22px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
 .stat:hover{border-color:var(--brand)}
+.stat.alert{border-color:#fbbf24;background:#fffbeb}
 .stat b{font-size:28px;display:block}
 .stat span{color:var(--mute);font-size:14px}
+.stat small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+h3.sec{margin:22px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f8f9fc;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td.act{white-space:nowrap;display:flex;gap:6px}
+td.act{white-space:nowrap}
+td.act .acts{display:flex;gap:6px;flex-wrap:wrap}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#e8ecf5;color:#3b4560}
 .pill.green{background:#dcfce7;color:#15803d}
 .pill.red{background:#fee2e2;color:#b91c1c}
 .pill.amber{background:#fef3c7;color:#b45309}
+.pill.blue{background:#dbeafe;color:#1d4ed8}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .modal{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal .sheet{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.modal .sheet{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:600px;max-height:90vh;overflow:auto}
 .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
+.ic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ic h4{margin:0 0 8px;font-size:16px}
+.ic p,.ic li{font-size:13.5px;color:#3b4560;line-height:1.6}
+.ic ul{margin:6px 0 0;padding-left:18px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;margin:8px 0 0}
+code{background:#eef1f8;padding:1px 6px;border-radius:5px;font-size:12.5px}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chk:last-child{border:0}
+.chk b{min-width:170px}
 @media(max-width:760px){
  .layout{flex-direction:column}
- aside{width:100%;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
- aside h1{display:none}
+ aside{width:100%;flex-direction:row;overflow-x:auto;padding:10px;align-items:center;max-height:none;position:static}
+ aside h1,aside .grp,aside .who{display:none}
  aside a{white-space:nowrap}
- aside .who{display:none}
  main{padding:14px}
+ .top input,.top select{max-width:none;flex:1 1 140px}
 }
 </style>
 </head>
@@ -73,80 +95,175 @@ td.act{white-space:nowrap;display:flex;gap:6px}
 <div id="app"></div>
 <div id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ---------- CONFIG ----------
-   Option A: paste your values here.
-   Option B: leave empty and enter them on the first-run screen (saved in this browser only).
-   Use the "anon public" key. NEVER put the service_role key in this file. */
-const SUPABASE_URL = 'https://hgjhoztrtvauphrjcage.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_2xMVIAWxQool_oWk06CaRw_2fe1gkkj';
+   Use the SAME Supabase project as the website (index.html).
+   Option A: paste values below.  Option B: leave empty and enter them on the first-run screen (kept in this browser only).
+   Use the publishable / anon key ONLY. NEVER put the service_role key in this file. */
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
+
+/* ---------- SITE RULES (mirror index.html) ---------- */
+const PLANS = ['free','mastery','coaching'];      /* RANK in the website */
+const PLAN_DAYS = 365;                             /* PAY.days in the website */
+const STATUS = ['pending','approved','rejected'];
+const COUNT_REPO_NOTE = 'Same project as the website';
 
 /* ---------- TABLE DEFINITIONS ---------- */
-const STATUS = ['pending','approved','rejected'];
+const PUBF = {k:'published',opts:[['','All'],['true','Published'],['false','Hidden / awaiting review']]};
+const MINPLAN = {k:'min_plan',l:'Minimum plan',t:'select',opts:PLANS,h:'Who can open it: free = everyone logged in, mastery = paid members, coaching = coaching clients.'};
+const POS = {k:'position',l:'Order (position)',t:'number',h:'Lower numbers show first.'};
+const PUBLISHED = {k:'published',l:'Published (visible on site)',t:'checkbox',def:true};
+
 const TABLES = {
-  courses:{label:'Courses',cols:['title','price','published','created_at'],fields:[
-    {k:'title',l:'Title'},{k:'description',l:'Description',t:'textarea'},{k:'thumbnail_url',l:'Thumbnail URL'},
-    {k:'price',l:'Price',t:'number'},{k:'published',l:'Published',t:'checkbox',def:true}]},
-  lessons:{label:'Lessons',cols:['title','course_id','position','is_free','published'],fields:[
-    {k:'title',l:'Title'},{k:'description',l:'Short description',t:'textarea'},{k:'content',l:'Lesson content / notes',t:'textarea'},
-    {k:'video_url',l:'Video URL'},{k:'course_id',l:'Course',t:'select',opts:'courses'},
-    {k:'position',l:'Order (position)',t:'number'},{k:'is_free',l:'Free preview',t:'checkbox'},
-    {k:'published',l:'Published',t:'checkbox',def:true}]},
-  books:{label:'Books',cols:['title','author','price','published'],fields:[
-    {k:'title',l:'Title'},{k:'author',l:'Author'},{k:'description',l:'Description',t:'textarea'},
-    {k:'cover_url',l:'Cover image URL'},{k:'file_url',l:'File / download URL'},{k:'price',l:'Price',t:'number'},
-    {k:'published',l:'Published',t:'checkbox',def:true}]},
-  testimonials:{label:'Testimonials',cols:['name','message','rating','published'],fields:[
-    {k:'name',l:'Name'},{k:'title',l:'Role / title'},{k:'message',l:'Message',t:'textarea'},
-    {k:'rating',l:'Rating (1-5)',t:'number'},{k:'avatar_url',l:'Avatar URL'},
-    {k:'published',l:'Published',t:'checkbox',def:true}]},
-  payments:{label:'Payments',cols:['created_at','user_id','amount','currency','method','reference','plan','status'],approve:true,fields:[
-    {k:'user_id',l:'User ID'},{k:'amount',l:'Amount',t:'number'},{k:'currency',l:'Currency'},{k:'method',l:'Method'},
-    {k:'reference',l:'Reference'},{k:'plan',l:'Plan'},{k:'status',l:'Status',t:'select',opts:STATUS}]},
-  contact_messages:{label:'Messages',cols:['created_at','name','email','message'],readonly:true,fields:[
-    {k:'name',l:'Name'},{k:'email',l:'Email'},{k:'message',l:'Message',t:'textarea'},{k:'created_at',l:'Received'}]},
-  waitlist:{label:'Waitlist',cols:['created_at','name','email'],readonly:true,fields:[
-    {k:'name',l:'Name'},{k:'email',l:'Email'},{k:'created_at',l:'Joined'}]},
-  profiles:{label:'Users',cols:['full_name','id','plan','role','created_at'],noAdd:true,noDelete:true,fields:[
-    {k:'full_name',l:'Full name'},{k:'plan',l:'Plan',t:'select',opts:['free','premium','pro','vip']},
-    {k:'role',l:'Role',t:'select',opts:['user','admin']},{k:'id',l:'User ID',ro:true}]}
+  payments:{tb:'payments',label:'Payments',group:'Sales',
+    info:'Member payment submissions. Approving a Mastery/Coaching payment upgrades the member for '+PLAN_DAYS+' days. Approving a book payment (plan starts with "book-") unlocks only that book and never changes the member\'s plan.',
+    cols:['created_at','email','sender','_item','amount','currency','method','reference','status'],
+    filter:{k:'status',opts:[['','All statuses'],['pending','Pending'],['approved','Approved'],['rejected','Rejected']]},
+    prep:r=>{const p=String(r.plan||'');r._item=p.indexOf('book-')===0?('Book: '+(bookNames[p.slice(5)]||p.slice(5))):(p||'—');},
+    actions:[
+      {l:'Approve',c:'ok',show:r=>r.status!=='approved',run:r=>approvePayment(r)},
+      {l:'Reject',c:'danger',show:r=>r.status==='pending',run:r=>setStatus('payments',r,'rejected','Payment rejected')}],
+    fields:[
+      {k:'user_id',l:'User ID',req:true},{k:'email',l:'Email',ro:true},{k:'sender',l:'Paid from (name / number)',ro:true},
+      {k:'amount',l:'Amount',t:'number',req:true},{k:'currency',l:'Currency',t:'select',opts:['MWK','USD']},
+      {k:'method',l:'Method',t:'select',opts:['airtel','tnm','nbm','binance','card']},
+      {k:'reference',l:'Transaction reference',req:true},
+      {k:'plan',l:'Plan / item',h:'"mastery" or "coaching", or "book-<book id>" for a book purchase.'},
+      {k:'status',l:'Status',t:'select',opts:STATUS}]},
+
+  p2p_orders:{tb:'tfx_p2p_orders',label:'P2P Orders',group:'Sales',readonly:true,noAdd:true,noDelete:true,
+    info:'Buy/sell crypto orders from the TAMINADO P2P desk. "Paid" means the customer says they have paid or sent crypto and you must verify and complete it.',
+    cols:['created_at','email','id','_side','_asset','_qty','_amt','_pm','status'],
+    filter:{k:'status',opts:[['','All statuses'],['pending','Pending'],['paid','Needs action'],['completed','Completed'],['cancelled','Cancelled']]},
+    prep:r=>{const d=r.data||{};r._side=d.side||'';r._asset=d.asset||'';r._qty=d.qty!=null?Number(d.qty).toFixed(4):'';r._amt=d.mwk!=null?'MWK '+Math.round(d.mwk).toLocaleString():'';r._pm=d.pm||'';},
+    actions:[
+      {l:'Complete',c:'ok',show:r=>r.status==='paid',run:r=>p2pSet(r,'completed','Order completed by TAMINADO.','Mark this order as COMPLETED? Confirm the transfer is done first.')},
+      {l:'Cancel',c:'danger',show:r=>r.status==='pending'||r.status==='paid',run:r=>p2pSet(r,'cancelled','Order cancelled by TAMINADO.','Cancel this order?')}],
+    fields:[{k:'id',l:'Order ID'},{k:'email',l:'Customer'},{k:'status',l:'Status'},{k:'data',l:'Order details (JSON)',t:'json'}]},
+
+  coupons:{tb:'academy_coupons',pk:'code',label:'Coupons',group:'Sales',
+    info:'Academy discount codes. The first active, unexpired coupon is shown as the countdown banner at the top of the website. Students enter the code at checkout.',
+    cols:['code','pct','message','expires','_state','used'],
+    prep:r=>{const live=r.active&&r.expires&&new Date(r.expires).getTime()>Date.now();r._state=live?'Live':(r.active?'Expired':'Hidden');},
+    actions:[{l:'Hide',c:'ghost',show:r=>r.active,run:r=>setField('academy_coupons','code',r,{active:false},'Coupon hidden')},
+             {l:'Publish',c:'ok',show:r=>!r.active,run:r=>setField('academy_coupons','code',r,{active:true},'Coupon published')}],
+    validate:(p,isNew)=>{
+      if(!/^[A-Z0-9_-]{3,32}$/.test(p.code||''))return 'Code must be 3–32 letters, numbers, hyphens or underscores.';
+      if(!Number.isInteger(p.pct)||p.pct<1||p.pct>100)return 'Discount must be a whole number from 1 to 100.';
+      if(!p.expires)return 'Choose an expiry date and time.';
+      if(p.active&&new Date(p.expires).getTime()<=Date.now())return 'An active coupon must expire in the future.';
+      return '';},
+    fields:[
+      {k:'code',l:'Coupon code',req:true,upper:true,ro:'edit',h:'Uppercase letters, numbers, - and _. Cannot be changed after creation.'},
+      {k:'pct',l:'Discount %',t:'number',req:true},
+      {k:'message',l:'Offer message',h:'Shown in the top banner, e.g. "50% OFF Academy courses".'},
+      {k:'expires',l:'Expires',t:'datetime',req:true},
+      {k:'active',l:'Publish (visible to visitors)',t:'checkbox',def:true},
+      {k:'used',l:'Times used',t:'number',def:0}]},
+
+  lessons:{tb:'lessons',label:'Lessons',group:'Content',order:{k:'position',asc:true},
+    info:'Library lessons shown in Members Area. Lessons 1–16 also exist as built-in defaults in the site; a row here with the same position replaces the built-in lesson.',
+    cols:['position','tag','title','min_plan'],
+    validate:p=>{if(p.quiz){try{const q=JSON.parse(p.quiz);if(!Array.isArray(q))throw 0}catch(e){return 'Quiz must be a valid JSON array. See the Site Guide for the format.'}}return '';},
+    fields:[POS,{k:'tag',l:'Tag',h:'e.g. FOUNDATIONS 01'},{k:'title',l:'Title',req:true},{k:'summary',l:'Summary',t:'textarea'},MINPLAN,
+      {k:'body',l:'Lesson content',t:'textarea',rows:10},
+      {k:'quiz',l:'Quiz (optional JSON)',t:'textarea',rows:6,h:'[{"q":"Question?","o":["A","B","C"],"a":0}] where "a" is the index of the correct option. Members need 66% to complete.'}]},
+
+  courses:{tb:'courses',label:'Courses',group:'Content',order:{k:'position',asc:true},
+    info:'Courses listed under "Available now" in the Courses section.',
+    cols:['position','title','min_plan','published'],filter:PUBF,
+    fields:[POS,{k:'title',l:'Title',req:true},{k:'description',l:'Description',t:'textarea'},MINPLAN,
+      {k:'buy_url',l:'Buy / enrol URL'},{k:'cover_path',l:'Cover (public URL or path in "covers" bucket)'},PUBLISHED]},
+
+  books:{tb:'books',label:'Books',group:'Content',order:{k:'position',asc:true},
+    info:'Books shown in the Books section. A price above 0 means members must pay (and be approved) before downloading.',
+    cols:['position','title','author','price_text','published'],filter:PUBF,
+    fields:[POS,{k:'title',l:'Title',req:true},{k:'author',l:'Author'},{k:'description',l:'Description',t:'textarea'},
+      {k:'price_text',l:'Price (MWK)',h:'Number only, e.g. 15000. Use 0 or leave empty for a free book.'},MINPLAN,
+      {k:'file_path',l:'File path (private "books" bucket)',h:'Path inside the private storage bucket, e.g. five-pillars.pdf. Downloads are served by the "download-book" function, never as a public URL.'},
+      {k:'cover_path',l:'Cover (public URL or path in "covers" bucket)'},{k:'buy_url',l:'Buy URL (optional)'},PUBLISHED]},
+
+  posts:{tb:'posts',label:'Research / Blog',group:'Content',order:{k:'position',asc:false},
+    info:'Market analysis posts shown in the Research section and member dashboard.',
+    cols:['position','title','excerpt','published'],filter:PUBF,
+    fields:[POS,{k:'title',l:'Title',req:true},{k:'excerpt',l:'Excerpt',t:'textarea',rows:3},{k:'body',l:'Full post',t:'textarea',rows:12},PUBLISHED]},
+
+  live_sessions:{tb:'live_sessions',label:'Live Sessions',group:'Content',order:{k:'starts_at',asc:false},
+    info:'Upcoming sessions and replays. Add a replay URL after the event. Members can add sessions to their calendar.',
+    cols:['starts_at','title','min_plan','link','replay_url','published'],filter:PUBF,
+    fields:[POS,{k:'title',l:'Title',req:true},{k:'starts_at',l:'Starts at',t:'datetime',req:true},{k:'link',l:'Join link (https://)'},
+      {k:'replay_url',l:'Replay URL (https://)'},MINPLAN,PUBLISHED]},
+
+  testimonials:{tb:'testimonials',label:'Testimonials',group:'Content',order:{k:'position',asc:true},
+    info:'Members submit feedback from the site. Submissions arrive hidden (position 99) so you can review them, then Publish.',
+    cols:['position','name','role','quote','published'],filter:PUBF,
+    fields:[POS,{k:'quote',l:'Quote',t:'textarea',req:true},{k:'name',l:'Name'},{k:'role',l:'Role / level'},PUBLISHED]},
+
+  profiles:{tb:'profiles',label:'Members',group:'People',noAdd:true,noDelete:true,
+    info:'Registered members. Change a plan manually, set an expiry date, or promote an administrator (role = admin).',
+    cols:['full_name','id','plan','role','plan_expires'],
+    filter:{k:'plan',opts:[['','All plans'],['free','Free'],['mastery','Mastery'],['coaching','Coaching']]},
+    fields:[{k:'full_name',l:'Full name'},{k:'plan',l:'Plan',t:'select',opts:PLANS},{k:'role',l:'Role',t:'select',opts:['user','admin']},
+      {k:'plan_expires',l:'Plan expires',t:'datetime',h:'Leave empty for no expiry. Expired members drop back to Free on the site.'},{k:'id',l:'User ID',ro:true}]},
+
+  contact_messages:{tb:'contact_messages',label:'Messages',group:'People',readonly:true,
+    info:'Contact form, support, partnership, careers and competition entries (topic "Competition Entry").',
+    cols:['created_at','topic','name','email','message'],
+    filter:{k:'topic',opts:[['','All topics'],['Competition Entry','Competition entries'],['Support','Support'],['Partnership','Partnership'],['Corporate Training','Corporate Training'],['1-on-1 Coaching','1-on-1 Coaching'],['Careers','Careers'],['Investor Relations','Investor Relations'],['Media / Press','Media / Press'],['Instructor Application','Instructor Application']]},
+    fields:[{k:'topic',l:'Topic'},{k:'name',l:'Name'},{k:'email',l:'Email'},{k:'message',l:'Message',t:'textarea',rows:8},{k:'created_at',l:'Received'}]},
+
+  waitlist:{tb:'waitlist',label:'Waitlist & Newsletter',group:'People',readonly:true,
+    info:'Emails from the newsletter box (source "newsletter") and the Mastery waitlist (source "mastery").',
+    cols:['created_at','email','source'],
+    filter:{k:'source',opts:[['','All sources'],['newsletter','Newsletter'],['mastery','Mastery waitlist']]},
+    fields:[{k:'email',l:'Email'},{k:'source',l:'Source'},{k:'created_at',l:'Joined'}]},
+
+  referrals:{tb:'referrals',label:'Referrals',group:'People',readonly:true,
+    info:'Friends who signed up through a member\'s referral link. Rewards are given manually at your discretion.',
+    cols:['created_at','referrer_code','referred_user'],
+    fields:[{k:'referrer_code',l:'Referrer code'},{k:'referred_user',l:'Referred user ID'},{k:'created_at',l:'Date'}]}
 };
+const GROUPS=[['Overview',['dashboard']],['Sales',['payments','p2p_orders','coupons']],['Content',['lessons','courses','books','posts','live_sessions','testimonials']],['People',['profiles','contact_messages','waitlist','referrals']],['Tools',['notify','guide']]];
+const EXTRA={dashboard:'Dashboard',notify:'Push Notifications',guide:'Site Guide & Setup'};
 
 /* ---------- HELPERS ---------- */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb = null, me = null, current = 'dashboard', rows = [], courseNames = {};
-const cfg = {
-  url: SUPABASE_URL || localStorage.getItem('sb_url') || '',
-  key: SUPABASE_ANON_KEY || localStorage.getItem('sb_key') || ''
-};
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.className='show'; setTimeout(()=>t.className='',2600); }
+let sb=null, me=null, current='dashboard', rows=[], flt='', badges={}, courseNames={}, bookNames={};
+const cfg={url:SUPABASE_URL||localStorage.getItem('sb_url')||'',key:SUPABASE_ANON_KEY||localStorage.getItem('sb_key')||''};
+function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast._t);toast._t=setTimeout(()=>t.className='',3200);}
+const label=c=>c.replace(/^_/,'').replace(/_/g,' ');
+const isDate=k=>/(_at|expires)$/.test(k)||k==='expires';
 function fmt(k,v){
-  if(v===null||v===undefined||v==='') return '<span class="muted">—</span>';
-  if(typeof v==='boolean') return `<span class="pill ${v?'green':''}">${v?'Yes':'No'}</span>`;
-  if(k==='status') return `<span class="pill ${v==='approved'?'green':v==='rejected'?'red':'amber'}">${esc(v)}</span>`;
-  if(k==='created_at'||k==='updated_at') return esc(new Date(v).toLocaleString());
-  if(k==='course_id') return esc(courseNames[v]||v);
-  if(k==='role') return `<span class="pill ${v==='admin'?'green':''}">${esc(v)}</span>`;
-  let s=String(v); if(s.length>70) s=s.slice(0,70)+'…';
-  return esc(s);
+  if(v===null||v===undefined||v==='')return '<span class="muted">—</span>';
+  if(typeof v==='boolean')return `<span class="pill ${v?'green':''}">${v?'Yes':'No'}</span>`;
+  if(k==='status'){const g=['approved','completed'].includes(v)?'green':['rejected','cancelled'].includes(v)?'red':v==='paid'?'blue':'amber';return `<span class="pill ${g}">${esc(v==='paid'?'needs action':v)}</span>`;}
+  if(k==='_state')return `<span class="pill ${v==='Live'?'green':v==='Expired'?'red':''}">${esc(v)}</span>`;
+  if(k==='plan')return `<span class="pill ${v==='free'?'':'green'}">${esc(v)}</span>`;
+  if(k==='role')return `<span class="pill ${v==='admin'?'green':''}">${esc(v)}</span>`;
+  if(k==='pct')return esc(v)+'%';
+  if(k==='course_id')return esc(courseNames[v]||v);
+  if(isDate(k)){const d=new Date(v);return isNaN(d)?esc(v):esc(d.toLocaleString());}
+  if(typeof v==='object')v=JSON.stringify(v);
+  let s=String(v);if(s.length>70)s=s.slice(0,70)+'…';return esc(s);
 }
+const toLocalInput=v=>{if(!v)return '';const d=new Date(v);if(isNaN(d))return '';d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16);};
 
 /* ---------- SCREENS ---------- */
 function renderSetup(){
   $('#app').innerHTML=`<div class="center"><form class="box" id="f">
-    <h2>Connect to Supabase</h2><p class="muted">Find these in Supabase: Project Settings &gt; API. Use the <b>anon public</b> key, never the service_role key.</p>
+    <h2>Connect to Supabase</h2><p class="muted">Use the <b>same project</b> as the TAMINADO FX website. Find these in Supabase: Project Settings &gt; API. Use the publishable / anon key, never the service_role key.</p>
     <label>Project URL</label><input name="url" placeholder="https://xxxx.supabase.co" required value="${esc(cfg.url)}">
-    <label>Anon public key</label><input name="key" placeholder="eyJ..." required value="${esc(cfg.key)}">
+    <label>Publishable / anon key</label><input name="key" placeholder="sb_publishable_… or eyJ…" required value="${esc(cfg.key)}">
     <div style="margin-top:18px"><button class="btn" style="width:100%">Save &amp; continue</button></div></form></div>`;
-  $('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
-    cfg.url=d.get('url').trim();cfg.key=d.get('key').trim();
+  $('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);cfg.url=d.get('url').trim();cfg.key=d.get('key').trim();
     localStorage.setItem('sb_url',cfg.url);localStorage.setItem('sb_key',cfg.key);boot();};
 }
 function renderLogin(msg){
   $('#app').innerHTML=`<div class="center"><form class="box" id="f">
-    <h2>Admin sign in</h2><p class="muted">Only accounts with the admin role can enter.</p>
+    <h2>TAMINADO FX Admin</h2><p class="muted">Only accounts with the admin role can enter.</p>
     ${msg?`<div class="err">${esc(msg)}</div>`:''}
     <label>Email</label><input type="email" name="email" required autocomplete="username">
     <label>Password</label><input type="password" name="password" required autocomplete="current-password">
@@ -155,138 +272,260 @@ function renderLogin(msg){
   $('#reset').onclick=e=>{e.preventDefault();renderSetup();};
   $('#f').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target);
     const {data,error}=await sb.auth.signInWithPassword({email:d.get('email').trim(),password:d.get('password')});
-    if(error) return renderLogin(error.message);
+    if(error)return renderLogin('Sign-in failed. Check your email and password.');
     checkAdmin(data.user);};
 }
 function renderApp(){
-  const nav=[['dashboard','Dashboard'],...Object.entries(TABLES).map(([k,v])=>[k,v.label])];
-  $('#app').innerHTML=`<div class="layout"><aside><h1>Admin Panel</h1>
-    ${nav.map(([k,l])=>`<a data-t="${k}" class="${k===current?'on':''}">${l}</a>`).join('')}
-    <div class="who">${esc(me.full_name||me.email||'Admin')}<br><a id="out" style="padding:6px 0;color:#93c5fd">Sign out</a></div></aside>
-    <main id="main"></main></div>`;
+  const nav=GROUPS.map(([g,ks])=>`<div class="grp">${g}</div>`+ks.map(k=>`<a data-t="${k}" class="${k===current?'on':''}"><span>${esc(k in TABLES?TABLES[k].label:EXTRA[k])}</span><span class="n" data-b="${k}" style="display:none"></span></a>`).join('')).join('');
+  $('#app').innerHTML=`<div class="layout"><aside><h1>TAMINADO <span>FX</span> Admin</h1>${nav}
+    <div class="who">${esc(me.full_name||me.email||'Admin')}<br><a id="out" style="padding:6px 0;color:#93c5fd;display:inline">Sign out</a></div></aside><main id="main"></main></div>`;
   document.querySelectorAll('aside a[data-t]').forEach(a=>a.onclick=()=>go(a.dataset.t));
-  $('#out').onclick=async()=>{await sb.auth.signOut();renderLogin();};
-  go(current);
+  $('#out').onclick=async()=>{await sb.auth.signOut();me=null;renderLogin();};
+  go(current);refreshBadges();
+}
+function setBadges(){document.querySelectorAll('[data-b]').forEach(s=>{const n=badges[s.dataset.b];s.style.display=n>0?'inline':'none';s.textContent=n||'';});}
+const cnt=(tb,fn)=>{let q=sb.from(tb).select('*',{count:'exact',head:true});if(fn)q=fn(q);return q.then(r=>r.error?null:r.count,()=>null);};
+async function refreshBadges(){
+  const [p,o,t]=await Promise.all([cnt('payments',q=>q.eq('status','pending')),cnt('tfx_p2p_orders',q=>q.eq('status','paid')),cnt('testimonials',q=>q.eq('published',false))]);
+  badges={payments:p,p2p_orders:o,testimonials:t};setBadges();
 }
 async function go(t){
-  current=t;
+  current=t;flt='';
   document.querySelectorAll('aside a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
-  if(t==='dashboard') return dashboard();
+  if(t==='dashboard')return dashboard();
+  if(t==='notify')return notifyView();
+  if(t==='guide')return guideView();
   return listView(t);
 }
 
 /* ---------- DASHBOARD ---------- */
 async function dashboard(){
-  $('#main').innerHTML=`<div class="top"><h2>Dashboard</h2></div><div class="cards" id="cards"><div class="muted">Loading…</div></div>`;
-  const out=[];
-  for(const [k,v] of Object.entries(TABLES)){
-    const {count,error}=await sb.from(k).select('*',{count:'exact',head:true});
-    out.push(`<div class="stat" data-t="${k}"><b>${error?'!':count??0}</b><span>${v.label}${error?' (error)':''}</span></div>`);
-  }
-  const {count:pend}=await sb.from('payments').select('*',{count:'exact',head:true}).eq('status','pending');
-  out.unshift(`<div class="stat" data-t="payments"><b>${pend??0}</b><span>Pending payments</span></div>`);
-  $('#cards').innerHTML=out.join('');
+  $('#main').innerHTML=`<div class="top"><h2>Dashboard</h2><button class="btn ghost" id="rf">Refresh</button></div><div class="muted">Loading…</div>`;
+  $('#rf').onclick=()=>{dashboard();refreshBadges();};
+  const fe=q=>q.gt('expires',new Date().toISOString()).eq('active',true);
+  const [pp,po,pt,msg7,users,wl,ref,coup,push,les,bk,po2,ev] = await Promise.all([
+    cnt('payments',q=>q.eq('status','pending')),cnt('tfx_p2p_orders',q=>q.eq('status','paid')),cnt('testimonials',q=>q.eq('published',false)),
+    cnt('contact_messages',q=>q.gte('created_at',new Date(Date.now()-7*864e5).toISOString())),cnt('profiles'),cnt('waitlist'),cnt('referrals'),
+    cnt('academy_coupons',fe),cnt('push_subscriptions'),cnt('lessons'),cnt('books',q=>q.eq('published',true)),cnt('posts',q=>q.eq('published',true)),
+    cnt('live_sessions',q=>q.eq('published',true).gt('starts_at',new Date().toISOString()))]);
+  const rev=await sb.from('payments').select('amount,currency,plan').eq('status','approved').limit(2000);
+  const sums={};(rev.data||[]).forEach(p=>{const k=(p.currency||'?')+(String(p.plan||'').indexOf('book-')===0?' · books':' · memberships');sums[k]=(sums[k]||0)+Number(p.amount||0);});
+  const c=(n,l,t,warn,s)=>`<div class="stat ${warn&&n>0?'alert':''}" data-t="${t}"><b>${n===null?'!':n}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+  $('#main').innerHTML=`<div class="top"><h2>Dashboard</h2><button class="btn ghost" id="rf">Refresh</button></div>
+  <h3 class="sec">Needs your attention</h3><div class="cards">
+   ${c(pp,'Pending payments','payments',1,'Approve or reject')}${c(po,'P2P orders to action','p2p_orders',1,'Customer says paid / sent')}
+   ${c(pt,'Testimonials to review','testimonials',1,'Hidden until published')}${c(msg7,'Messages (7 days)','contact_messages',0,'Support & enquiries')}</div>
+  <h3 class="sec">Business</h3><div class="cards">
+   ${c(users,'Members','profiles')}${c(wl,'Waitlist & newsletter','waitlist')}${c(ref,'Referrals','referrals')}${c(coup,'Live coupons','coupons',0,'Active and unexpired')}${c(push,'Push subscribers','notify')}</div>
+  <h3 class="sec">Content live on the site</h3><div class="cards">
+   ${c(les,'Custom lessons','lessons',0,'Plus 16 built-in')}${c(bk,'Published books','books')}${c(po2,'Published posts','posts')}${c(ev,'Upcoming sessions','live_sessions')}</div>
+  <h3 class="sec">Approved revenue</h3><div class="cards">
+   ${Object.keys(sums).length?Object.keys(sums).map(k=>`<div class="stat" data-t="payments"><b>${esc(sums[k].toLocaleString())}</b><span>${esc(k)}</span></div>`).join(''):'<div class="muted">No approved payments yet.</div>'}</div>
+  <p class="muted">A "!" means that table could not be read — open Site Guide &amp; Setup and run the connection check.</p>`;
+  $('#rf').onclick=()=>{dashboard();refreshBadges();};
   document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>go(s.dataset.t));
 }
 
 /* ---------- LIST VIEW ---------- */
-async function listView(t){
-  const T=TABLES[t];
-  $('#main').innerHTML=`<div class="top"><h2>${T.label}</h2><input id="q" placeholder="Search…">
-    <button class="btn ghost" id="csv">Export CSV</button>
+async function listView(v){
+  const T=TABLES[v];
+  $('#main').innerHTML=`<div class="top"><h2>${esc(T.label)}</h2>
+    ${T.filter?`<select id="flt">${T.filter.opts.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('')}</select>`:''}
+    <input id="q" placeholder="Search…"><button class="btn ghost" id="csv">Export CSV</button>
     ${(T.readonly||T.noAdd)?'':'<button class="btn" id="add">+ Add new</button>'}</div>
-    <div class="tablewrap" id="tw"><div class="empty">Loading…</div></div>`;
-  if(t==='lessons'){const {data}=await sb.from('courses').select('id,title');courseNames={};(data||[]).forEach(c=>courseNames[c.id]=c.title);}
-  let res=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(1000);
-  if(res.error) res=await sb.from(t).select('*').limit(1000);
-  if(res.error){ $('#tw').innerHTML=`<div class="empty" style="color:#b91c1c">Could not load: ${esc(res.error.message)}</div>`; return; }
-  rows=res.data||[];
-  draw(t,'');
-  $('#q').oninput=e=>draw(t,e.target.value);
-  $('#csv').onclick=()=>exportCsv(t);
-  if($('#add')) $('#add').onclick=()=>openForm(t,null);
+    ${T.info?`<div class="intro">${esc(T.info)}</div>`:''}<div class="tablewrap" id="tw"><div class="empty">Loading…</div></div>`;
+  if(v==='payments'){const {data}=await sb.from('books').select('id,title');bookNames={};(data||[]).forEach(b=>bookNames[b.id]=b.title);}
+  let res;
+  if(T.order){res=await sb.from(T.tb).select('*').order(T.order.k,{ascending:T.order.asc}).limit(1000);}
+  else{res=await sb.from(T.tb).select('*').order('created_at',{ascending:false}).limit(1000);}
+  if(res.error)res=await sb.from(T.tb).select('*').limit(1000);
+  if(res.error){$('#tw').innerHTML=`<div class="empty" style="color:#b91c1c">Could not load "${esc(T.tb)}": ${esc(res.error.message)}<br><span class="muted">Open Site Guide &amp; Setup for the table checklist.</span></div>`;return;}
+  rows=(res.data||[]);if(T.prep)rows.forEach(T.prep);
+  draw(v);
+  $('#q').oninput=()=>draw(v);
+  if($('#flt'))$('#flt').onchange=e=>{flt=e.target.value;draw(v);};
+  $('#csv').onclick=()=>exportCsv(v);
+  if($('#add'))$('#add').onclick=()=>openForm(v,null);
 }
-function draw(t,q){
-  const T=TABLES[t]; q=q.toLowerCase();
-  const list=rows.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
-  if(!list.length){ $('#tw').innerHTML='<div class="empty">Nothing here yet.</div>'; return; }
-  $('#tw').innerHTML=`<table><thead><tr>${T.cols.map(c=>`<th>${esc(c.replace(/_/g,' '))}</th>`).join('')}<th></th></tr></thead><tbody>
-    ${list.map(r=>`<tr>${T.cols.map(c=>`<td>${fmt(c,r[c])}</td>`).join('')}<td class="act">
-      ${T.approve&&r.status!=='approved'?`<button class="btn sm ok" data-a="approve" data-id="${esc(r.id)}">Approve</button>`:''}
-      <button class="btn sm ghost" data-a="open" data-id="${esc(r.id)}">${T.readonly?'View':'Edit'}</button>
-      ${T.noDelete?'':`<button class="btn sm danger" data-a="del" data-id="${esc(r.id)}">Delete</button>`}</td></tr>`).join('')}
-    </tbody></table>`;
-  document.querySelectorAll('#tw button').forEach(b=>b.onclick=()=>{
-    const r=rows.find(x=>String(x.id)===b.dataset.id);
-    if(b.dataset.a==='open') openForm(t,r);
-    if(b.dataset.a==='del') del(t,r);
-    if(b.dataset.a==='approve') approve(r);
+function draw(v){
+  const T=TABLES[v],q=(($('#q')||{}).value||'').toLowerCase(),pk=T.pk||'id';
+  const list=rows.filter(r=>(!flt||String(r[T.filter.k])===flt)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
+  if(!list.length){$('#tw').innerHTML='<div class="empty">Nothing here yet.</div>';return;}
+  $('#tw').innerHTML=`<table><thead><tr>${T.cols.map(c=>`<th>${esc(label(c))}</th>`).join('')}<th></th></tr></thead><tbody>
+   ${list.map(r=>`<tr>${T.cols.map(c=>`<td>${fmt(c,r[c])}</td>`).join('')}<td class="act"><div class="acts">
+    ${(T.actions||[]).map((a,i)=>a.show(r)?`<button class="btn sm ${a.c}" data-a="x${i}" data-id="${esc(r[pk])}">${esc(a.l)}</button>`:'').join('')}
+    ${pubToggle(T,r)}
+    <button class="btn sm ghost" data-a="open" data-id="${esc(r[pk])}">${T.readonly?'View':'Edit'}</button>
+    ${T.noDelete?'':`<button class="btn sm danger" data-a="del" data-id="${esc(r[pk])}">Delete</button>`}</div></td></tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('#tw button').forEach(b=>b.onclick=async()=>{
+    const r=rows.find(x=>String(x[pk])===b.dataset.id);if(!r)return;const a=b.dataset.a;
+    if(a==='open')openForm(v,r);else if(a==='del')del(v,r);else if(a==='pub')setField(T.tb,pk,r,{published:!r.published},r.published?'Hidden from the site':'Published on the site');
+    else if(a[0]==='x'){b.disabled=true;await T.actions[+a.slice(1)].run(r);}
   });
 }
+function pubToggle(T,r){return (!T.readonly&&typeof r.published==='boolean')?`<button class="btn sm ${r.published?'ghost':'ok'}" data-a="pub" data-id="${esc(r[T.pk||'id'])}">${r.published?'Hide':'Publish'}</button>`:'';}
 
 /* ---------- ACTIONS ---------- */
-async function del(t,r){
-  if(!confirm('Delete this item permanently?')) return;
-  const {error}=await sb.from(t).delete().eq('id',r.id);
-  if(error) return toast('Error: '+error.message);
-  toast('Deleted'); listView(t);
+function reload(){listView(current);refreshBadges();}
+async function setField(tb,pk,r,patch,msg){
+  const {error}=await sb.from(tb).update(patch).eq(pk,r[pk]);
+  if(error)return toast('Error: '+error.message);toast(msg);reload();
 }
-async function approve(p){
-  const {error}=await sb.from('payments').update({status:'approved'}).eq('id',p.id);
-  if(error) return toast('Error: '+error.message);
-  let note='Payment approved';
-  if(p.user_id&&p.plan){
-    const r=await sb.from('profiles').update({plan:p.plan}).eq('id',p.user_id);
-    note+=r.error?' (could not update user plan: '+r.error.message+')':' and user plan set to '+p.plan;
-  }
-  toast(note); listView('payments');
+async function setStatus(tb,r,status,msg){return setField(tb,'id',r,{status},msg);}
+async function del(v,r){
+  const T=TABLES[v];if(!confirm('Delete this item permanently?'))return;
+  const {error}=await sb.from(T.tb).delete().eq(T.pk||'id',r[T.pk||'id']);
+  if(error)return toast('Error: '+error.message);toast('Deleted');reload();
 }
-async function openForm(t,row){
-  const T=TABLES[t], isNew=!row; row=row||{};
-  let html='';
+async function approvePayment(p){
+  const isBook=String(p.plan||'').indexOf('book-')===0;
+  if(!confirm(isBook?'Approve this BOOK payment? This unlocks only that book for the member.':'Approve this payment and upgrade the member for '+PLAN_DAYS+' days?'))return reload();
+  const u=await sb.from('payments').update({status:'approved'}).eq('id',p.id);
+  if(u.error){toast('Error: '+u.error.message);return reload();}
+  if(isBook){toast('Book payment approved. Download unlocked for that book only.');return reload();}
+  if(!p.user_id){toast('Approved, but this payment has no user to upgrade.');return reload();}
+  const plan=PLANS.includes(p.plan)&&p.plan!=='free'?p.plan:'mastery';
+  const exp=new Date(Date.now()+PLAN_DAYS*864e5).toISOString();
+  let r=await sb.from('profiles').update({plan,plan_expires:exp}).eq('id',p.user_id);
+  if(r.error)r=await sb.from('profiles').update({plan}).eq('id',p.user_id);
+  toast(r.error?'Approved, but the member plan could not be updated: '+r.error.message:'Approved. Member upgraded to '+plan+' for '+PLAN_DAYS+' days.');reload();
+}
+async function p2pSet(r,status,msg,ask){
+  if(!confirm(ask))return reload();
+  const d=Object.assign({},r.data||{});d.status=status;if(status==='cancelled')d.why='Cancelled by TAMINADO.';
+  d.chat=(d.chat||[]).concat([{f:'sys',x:msg,t:Date.now()}]);
+  const {error}=await sb.from('tfx_p2p_orders').update({status,data:d,updated_at:new Date().toISOString()}).eq('id',r.id);
+  if(error)return toast('Error: '+error.message);toast('Order '+status);reload();
+}
+
+/* ---------- FORM ---------- */
+async function openForm(v,row){
+  const T=TABLES[v],isNew=!row,pk=T.pk||'id';row=row||{};let html='';
   for(const f of T.fields){
-    const v=row[f.k], ro=(f.ro||T.readonly)?'disabled':'';
-    let inp='';
-    if(f.t==='textarea') inp=`<textarea name="${f.k}" rows="5" ${ro}>${esc(v)}</textarea>`;
-    else if(f.t==='checkbox') inp=`<input type="checkbox" name="${f.k}" ${(isNew?f.def:v)?'checked':''} ${ro}>`;
-    else if(f.t==='select'){
-      let opts=f.opts;
-      if(opts==='courses'){const {data}=await sb.from('courses').select('id,title');opts=[['','— none —'],...(data||[]).map(c=>[c.id,c.title||c.id])];}
-      else opts=opts.map(o=>[o,o]);
-      inp=`<select name="${f.k}" ${ro}>${opts.map(([val,lab])=>`<option value="${esc(val)}" ${String(v??'')===String(val)?'selected':''}>${esc(lab)}</option>`).join('')}</select>`;
-    }
-    else if(f.k==='created_at') inp=`<input value="${v?esc(new Date(v).toLocaleString()):''}" disabled>`;
-    else inp=`<input type="${f.t==='number'?'number':'text'}" step="any" name="${f.k}" value="${esc(v)}" ${ro}>`;
-    html+=`<label>${esc(f.l)}</label>${inp}`;
+    const val=row[f.k]!==undefined?row[f.k]:(isNew&&f.def!==undefined?f.def:undefined);
+    const dis=(f.ro===true||T.readonly||(f.ro==='edit'&&!isNew))?'disabled':'';let inp='';
+    if(f.t==='textarea')inp=`<textarea name="${f.k}" rows="${f.rows||4}" ${dis}>${esc(val)}</textarea>`;
+    else if(f.t==='json')inp=`<textarea name="${f.k}" rows="10" disabled style="font-family:monospace;font-size:12.5px">${esc(val==null?'':JSON.stringify(val,null,2))}</textarea>`;
+    else if(f.t==='checkbox')inp=`<input type="checkbox" name="${f.k}" ${val?'checked':''} ${dis}>`;
+    else if(f.t==='select')inp=`<select name="${f.k}" ${dis}>${f.opts.map(o=>`<option ${String(val??'')===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    else if(f.t==='datetime')inp=`<input type="datetime-local" name="${f.k}" value="${esc(toLocalInput(val))}" ${dis}>`;
+    else if(f.k==='created_at')inp=`<input value="${val?esc(new Date(val).toLocaleString()):''}" disabled>`;
+    else inp=`<input type="${f.t==='number'?'number':'text'}" step="any" name="${f.k}" value="${esc(val)}" ${dis}>`;
+    html+=`<label>${esc(f.l)}${f.req?' *':''}</label>${inp}${f.h?`<div class="hint">${esc(f.h)}</div>`:''}`;
   }
-  const m=document.createElement('div'); m.className='modal';
-  m.innerHTML=`<form class="sheet"><h2 style="margin:0">${isNew?'Add':T.readonly?'View':'Edit'} ${esc(T.label)}</h2>${html}
-    <div class="row"><button type="button" class="btn ghost" id="cancel">${T.readonly?'Close':'Cancel'}</button>${T.readonly?'':'<button class="btn">Save</button>'}</div></form>`;
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form class="sheet"><h2 style="margin:0">${isNew?'Add':T.readonly?'View':'Edit'} · ${esc(T.label)}</h2>${html}
+   <div class="row"><button type="button" class="btn ghost" id="cancel">${T.readonly?'Close':'Cancel'}</button>${T.readonly?'':'<button class="btn" id="save">Save</button>'}</div></form>`;
   document.body.appendChild(m);
-  m.querySelector('#cancel').onclick=()=>m.remove();
-  m.onclick=e=>{if(e.target===m)m.remove();};
+  m.querySelector('#cancel').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove();};
   m.querySelector('form').onsubmit=async e=>{
-    e.preventDefault(); if(T.readonly) return;
-    const el=e.target.elements, payload={};
+    e.preventDefault();if(T.readonly)return;const el=e.target.elements,p={};
     for(const f of T.fields){
-      if(f.ro||f.k==='created_at') continue;
-      const x=el[f.k]; if(!x) continue;
-      if(f.t==='checkbox') payload[f.k]=x.checked;
-      else if(f.t==='number') payload[f.k]=x.value===''?null:Number(x.value);
-      else payload[f.k]=x.value===''?null:x.value;
+      if(f.ro===true||(f.ro==='edit'&&!isNew)||f.k==='created_at')continue;const x=el[f.k];if(!x)continue;let val;
+      if(f.t==='checkbox')val=x.checked;
+      else if(f.t==='number')val=x.value===''?null:Number(x.value);
+      else if(f.t==='datetime'){if(x.value===''&&f.req)return toast(f.l+' is required.');val=x.value===''?null:new Date(x.value).toISOString();}
+      else{val=x.value.trim();if(f.upper)val=val.toUpperCase();if(val==='')val=null;}
+      if(f.req&&(val===null||val===''||(typeof val==='number'&&isNaN(val))))return toast(f.l+' is required.');
+      p[f.k]=val;
     }
-    const {error}=isNew?await sb.from(t).insert(payload):await sb.from(t).update(payload).eq('id',row.id);
-    if(error) return toast('Error: '+error.message);
-    m.remove(); toast('Saved'); listView(t);
+    if(T.validate){const er=T.validate(p,isNew);if(er)return toast(er);}
+    const sv=m.querySelector('#save');sv.disabled=true;
+    const {error}=isNew?await sb.from(T.tb).insert(p):await sb.from(T.tb).update(p).eq(pk,row[pk]);
+    if(error){sv.disabled=false;return toast('Error: '+error.message);}
+    m.remove();toast('Saved');reload();
   };
 }
-function exportCsv(t){
-  if(!rows.length) return toast('Nothing to export');
-  const keys=Object.keys(rows[0]);
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const csv=[keys.join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=t+'.csv'; a.click();
+function exportCsv(v){
+  if(!rows.length)return toast('Nothing to export');
+  const T=TABLES[v],keys=Object.keys(rows[0]).filter(k=>k[0]!=='_');
+  const q=x=>'"'+(x&&typeof x==='object'?JSON.stringify(x):String(x??'')).replace(/"/g,'""')+'"';
+  const csv=['\ufeff'+keys.join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='taminado-'+T.tb+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+
+/* ---------- PUSH NOTIFICATIONS ---------- */
+function notifyView(){
+  $('#main').innerHTML=`<div class="top"><h2>Push Notifications</h2></div>
+  <div class="intro">Sends a notification to every member who tapped the bell on the website. It needs the <code>send-push</code> Edge Function deployed and a VAPID public key set in the website (<code>VAPID_PUBLIC</code>).</div>
+  <form class="box" id="pf" style="max-width:560px"><label>Title</label><input id="pt1" maxlength="80" required>
+  <label>Message</label><textarea id="pt2" rows="3" maxlength="200" required></textarea>
+  <label>Link (optional)</label><input id="pt3" maxlength="200" placeholder="#live">
+  <div class="hint">Examples: #live, #library, #blog</div>
+  <div style="margin-top:16px"><button class="btn" id="pb">Send to all subscribers</button> <span class="muted" id="pm"></span></div></form>`;
+  $('#pf').onsubmit=async e=>{e.preventDefault();$('#pb').disabled=true;$('#pm').textContent='Sending…';
+    try{const r=await sb.functions.invoke('send-push',{body:{title:$('#pt1').value.trim(),body:$('#pt2').value.trim(),url:$('#pt3').value.trim()}});
+      $('#pm').textContent=r.error?'Could not send. Is the send-push function deployed?':'Sent to '+((r.data&&r.data.sent)||0)+' device(s).';}
+    catch(x){$('#pm').textContent='Could not send. Please try again.';}$('#pb').disabled=false;};
+}
+
+/* ---------- SITE GUIDE & SETUP ---------- */
+const SQL_COUPONS=`create table if not exists academy_coupons(
+  code text primary key,
+  pct int not null check (pct between 1 and 100),
+  message text,
+  expires timestamptz not null,
+  active boolean not null default true,
+  used int not null default 0,
+  created_at timestamptz default now());
+alter table academy_coupons enable row level security;
+create policy "public read live coupons" on academy_coupons for select
+  using (active and expires > now());
+create policy "admin manage coupons" on academy_coupons for all
+  using (exists(select 1 from profiles p where p.id=auth.uid() and p.role='admin'))
+  with check (exists(select 1 from profiles p where p.id=auth.uid() and p.role='admin'));
+create or replace function increment_academy_coupon_use(coupon_code text)
+  returns void language sql security definer as $$
+  update academy_coupons set used = used + 1 where code = coupon_code; $$;`;
+const REQUIRED=[['profiles','Members, plans, roles, plan expiry'],['payments','Payment submissions'],['lessons','Library lessons'],['lesson_progress','Member lesson progress'],['books','Books'],['courses','Courses'],['posts','Research / blog'],['live_sessions','Live sessions'],['testimonials','Testimonials'],['contact_messages','Contact & competition entries'],['waitlist','Newsletter & waitlist'],['referrals','Referral tracking'],['push_subscriptions','Notification subscribers'],['journal','Members\' private trade journal (not shown here)'],['academy_coupons','Academy coupons & banner'],['tfx_p2p_settings','P2P prices & payment accounts'],['tfx_p2p_orders','P2P orders']];
+function guideView(){
+  $('#main').innerHTML=`<div class="top"><h2>Site Guide &amp; Setup</h2></div>
+  <div class="intro">How this panel maps to your website, the rules the site follows, and what must exist in Supabase. This panel manages the data in your database; some content lives inside <code>index.html</code> (see the last card).</div>
+  <div class="info">
+   <div class="ic"><h4>Sales</h4><ul>
+    <li><b>Payments</b> – Members pay by Airtel Money, TNM Mpamba, National Bank of Malawi or Binance, then submit a reference. Check the money arrived, then Approve.</li>
+    <li><b>Memberships</b> – Approve gives Mastery (default MWK 35,000 / $20) for ${PLAN_DAYS} days and sets the expiry date.</li>
+    <li><b>Books</b> – A payment whose plan is <code>book-&lt;id&gt;</code> unlocks that one book only. It never changes the member's plan.</li>
+    <li><b>P2P Orders</b> – Crypto buy/sell desk. "Needs action" orders must be verified, then Completed (or Cancelled).</li>
+    <li><b>Coupons</b> – Active, unexpired coupons are public. The first one drives the top banner and countdown.</li></ul></div>
+   <div class="ic"><h4>Plans &amp; access</h4><ul>
+    <li><code>free</code> – logged-in members, free lessons and tools.</li>
+    <li><code>mastery</code> – full library, paid books and live sessions marked mastery.</li>
+    <li><code>coaching</code> – everything plus 1-on-1 coaching content.</li>
+    <li>Each lesson, course, book and live session has a <b>minimum plan</b>. Expired plans fall back to Free automatically.</li>
+    <li>Administrators are members whose <code>role</code> is <code>admin</code> (Members → Edit).</li></ul></div>
+   <div class="ic"><h4>Content</h4><ul>
+    <li><b>Lessons</b> – 16 lessons are built into the site. A database lesson with the same position replaces it. Add quizzes as JSON.</li>
+    <li><b>Books</b> – Cover: public URL or path in the <code>covers</code> bucket. File: path in the <b>private</b> <code>books</code> bucket, delivered by the <code>download-book</code> Edge Function.</li>
+    <li><b>Research</b> – Posts appear in Research and the member dashboard.</li>
+    <li><b>Live Sessions</b> – Add the join link before, and a replay URL after the event.</li>
+    <li><b>Testimonials</b> – Member submissions arrive hidden; Publish them after review.</li></ul>
+    <p class="muted">Quiz format:</p><pre>[{"q":"What is a pip?","o":["A","B","C"],"a":0}]</pre></div>
+   <div class="ic"><h4>People &amp; messages</h4><ul>
+    <li><b>Messages</b> – Filter by topic. Competition entries arrive with topic "Competition Entry" and include category (demo or live), account ID and country.</li>
+    <li><b>Waitlist</b> – Source "newsletter" or "mastery".</li>
+    <li><b>Referrals</b> – Shows who joined through which code. Rewards are manual.</li>
+    <li>Members' trade journals are private and are intentionally not exposed here.</li></ul></div>
+   <div class="ic"><h4>Security</h4><ul>
+    <li>Use only the publishable / anon key. Never the service_role key.</li>
+    <li>This screen checks the admin role, but <b>real protection is Row Level Security</b> in Supabase. Every table above must restrict writes to <code>role = 'admin'</code>, and members must only read their own payments, journal and P2P orders.</li>
+    <li>Keep this file private or behind access control, and add <code>noindex</code> (already set).</li>
+    <li>Approving payments is irreversible from the member's point of view; always verify the money first.</li></ul></div>
+   <div class="ic"><h4>Edited inside index.html (not here)</h4><ul>
+    <li>Company details, team, advisors, open roles and social links (<code>COMPANY</code>, <code>TEAM</code>, <code>ROLES</code>)</li>
+    <li>Competitions and leaderboard (<code>COMPETITIONS</code>, <code>LEADERBOARD</code>)</li>
+    <li>Payment accounts and prices (<code>PAY</code>) and the P2P price/limit settings (edited by admins inside the P2P desk)</li>
+    <li>Videos list (<code>VIDEOS</code>), Telegram / WhatsApp links, VAPID key</li></ul></div>
+  </div>
+  <h3 class="sec">Connection check</h3>
+  <div class="ic"><p>Tests that every table the website uses can be read with your current login.</p><button class="btn" id="chk">Run check</button><div id="chkout" style="margin-top:12px"></div></div>
+  <h3 class="sec">Reference SQL: coupons</h3>
+  <div class="ic"><p>The website's coupon feature needs this table and function. Review it, then run it once in the Supabase SQL editor. Adjust the policies to match your own security setup.</p><pre>${esc(SQL_COUPONS)}</pre></div>`;
+  $('#chk').onclick=async()=>{
+    const b=$('#chk');b.disabled=true;$('#chkout').textContent='Checking…';let h='';
+    for(const [tb,d] of REQUIRED){const r=await sb.from(tb).select('*',{count:'exact',head:true});
+      h+=`<div class="chk"><b>${esc(tb)}</b><span class="pill ${r.error?'red':'green'}">${r.error?'problem':'OK'}</span><span class="muted">${esc(r.error?r.error.message:d+(r.count!=null?' · '+r.count+' rows':''))}</span></div>`;}
+    $('#chkout').innerHTML=h;b.disabled=false;};
 }
 
 /* ---------- BOOT ---------- */
@@ -294,20 +533,18 @@ async function checkAdmin(user){
   const {data,error}=await sb.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
   if(error||!data||data.role!=='admin'){
     await sb.auth.signOut();
-    return renderLogin(error?('Could not verify admin role: '+error.message):'This account is not an admin. Set role = \'admin\' in the profiles table first.');
+    return renderLogin(error?'Could not verify your admin role.':'This account is not an admin.');
   }
-  me={email:user.email,full_name:data.full_name};
-  renderApp();
+  me={email:user.email,full_name:data.full_name};renderApp();
 }
 async function boot(){
-  if(!cfg.url||!cfg.key) return renderSetup();
-  try{ sb=supabase.createClient(cfg.url,cfg.key); }catch(e){ return renderSetup(); }
+  if(!cfg.url||!cfg.key)return renderSetup();
+  try{sb=supabase.createClient(cfg.url,cfg.key);}catch(e){return renderSetup();}
   const {data:{session}}=await sb.auth.getSession();
-  if(!session) return renderLogin();
+  if(!session)return renderLogin();
   checkAdmin(session.user);
 }
 boot();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('admin-sw.js').catch(function(){});
 </script>
 </body>
 </html>
